@@ -7,8 +7,11 @@ import {
   getCategoryOptions,
   updateCategory,
 } from "../controllers/category.controller";
+import { authenticate } from "../middlewares/auth.middleware";
 
 const router = Router();
+
+router.use(authenticate);
 
 router.post("/", createCategory);
 router.get("/options/:id", getCategoryOptions);

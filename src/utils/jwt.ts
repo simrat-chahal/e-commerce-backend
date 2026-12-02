@@ -102,3 +102,15 @@ export function verifyRefreshToken(token: string): RefreshTokenPayload {
 export function hashRefreshToken(token: string): string {
   return crypto.createHash("sha256").update(token).digest("hex");
 }
+
+// Compare hashes without an ordinary string comparison.
+export function compareTokenHashes(hashA: string, hashB: string): boolean {
+  const bufferA = Buffer.from(hashA, "hex");
+  const bufferB = Buffer.from(hashB, "hex");
+
+  if (bufferA.length !== bufferB.length) {
+    return false;
+  }
+
+  return crypto.timingSafeEqual(bufferA, bufferB);
+}
